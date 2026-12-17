@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectHub — Home Feed</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container">
+    <div class="feed-layout">
+      <section>
+        <div id="guestBanner" class="card" style="display: none;">
+          <h2 style="font-size: 1.15rem; margin-bottom: 0.35rem;">Welcome to ConnectHub</h2>
+          <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 0.85rem;">
+            Join the conversation! Log in or create an account to post updates, like, comment, and follow people.
+          </p>
+          <div style="display: flex; gap: 0.6rem;">
+            <a href="/login.html" class="btn btn-primary btn-sm">Login</a>
+            <a href="/register.html" class="btn btn-outline btn-sm">Create Account</a>
+          </div>
+        </div>
+
+        <div id="createPostCard" class="card" style="display: none;">
+          <form id="createPostForm">
+            <textarea
+              id="postContent"
+              class="textarea"
+              placeholder="What's on your mind?"
+              maxlength="1000"
+            ></textarea>
+            <img id="imagePreview" class="image-preview" style="display: none;" alt="Preview" />
+            <div class="create-post-actions">
+              <label class="file-label">
+                📷 Add Image
+                <input type="file" id="postImage" accept="image/*" hidden />
+              </label>
+              <button type="submit" class="btn btn-primary">Post</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="feedList">
+          <div class="card empty-state">Loading feed...</div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3 class="sidebar-title">People on ConnectHub</h3>
+          <div id="discoverUsers">
+            <p class="post-time">Loading users...</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/navbar.js"></script>
+  <script src="/js/feed.js"></script>
+</body>
+</html>

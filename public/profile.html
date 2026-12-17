@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — ConnectHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container" style="max-width: 720px;">
+    <div id="profileHeader" class="card">
+      <div class="empty-state">Loading profile...</div>
+    </div>
+
+    <div id="editProfileCard" class="card" style="display: none;">
+      <h3 style="margin-bottom: 0.85rem;">Edit Profile</h3>
+      <form id="editProfileForm">
+        <div class="form-group">
+          <label for="bioInput">Bio</label>
+          <textarea id="bioInput" class="textarea" maxlength="200" placeholder="Tell people about yourself..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="avatarInput">Profile Picture</label>
+          <input type="file" id="avatarInput" accept="image/*" class="input" />
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </form>
+    </div>
+
+    <div id="profilePosts"></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/navbar.js"></script>
+  <script src="/js/feed.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

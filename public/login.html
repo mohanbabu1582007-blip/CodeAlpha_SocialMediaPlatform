@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — ConnectHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="auth-wrapper">
+    <div class="card">
+      <h1 class="auth-title">Welcome back</h1>
+      <p class="auth-subtitle">Log in to your ConnectHub account</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="identifier">Username or Email</label>
+          <input type="text" id="identifier" class="input" placeholder="e.g. alex_dev" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" class="input" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+      </form>
+
+      <p style="margin-top: 1rem; font-size: 0.88rem; color: var(--muted); text-align: center;">
+        Don't have an account? <a href="/register.html" style="color: var(--primary); font-weight: 600;">Register</a>
+      </p>
+
+      <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted);">
+        <strong>Demo account:</strong> <code>alex_dev</code> / <code>password123</code>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/navbar.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const identifier = document.getElementById('identifier').value.trim();
+      const password = document.getElementById('password').value;
+
+      try {
+        const { token, user } = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ identifier, password })
+        });
+        setToken(token);
+        setUser(user);
+        window.location.href = '/';
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+  </script>
+</body>
+</html>
